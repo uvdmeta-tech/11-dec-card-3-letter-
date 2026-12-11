@@ -1,0 +1,880 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09172b">
+<title>A Midnight Fairytale — For Ashi 💙</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --night:#081629;--navy:#10243e;--blue:#193554;
+ --silver:#c4d5e8;--soft:#a9bfd7;--gold:#c8ae82;
+ --purple:#a99acb;--white:#e7edf5;
+}
+html{scroll-behavior:smooth}
+body{
+ min-height:100vh;overflow-x:hidden;color:var(--white);
+ font-family:'Cormorant Garamond',serif;
+ background:radial-gradient(ellipse at 50% 0%,#1c3858,transparent 55%),
+ linear-gradient(145deg,#071426,#10233c 55%,#09172b);
+}
+button{font-family:inherit;cursor:pointer}
+#app{position:relative;z-index:2}
+.progress-track{position:fixed;top:0;left:0;width:100%;height:3px;z-index:100;background:#ffffff18}
+.progress{width:20%;height:100%;background:linear-gradient(90deg,#7899bd,#b8b2d9,#d4c29d);box-shadow:0 0 12px #9eb8dc88;transition:width .8s}
+.sky-glow{position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(95px);opacity:.19;pointer-events:none;z-index:0}
+.sky-glow.one{background:#5683b3;top:5%;left:-150px}
+.sky-glow.two{background:#7865a9;bottom:5%;right:-150px}
+.moon{position:fixed;top:45px;right:25px;width:43px;height:43px;border-radius:50%;background:#d9e2ee;box-shadow:0 0 30px #a9c3e777;opacity:.75;z-index:0}
+.moon:after{content:"";position:absolute;width:39px;height:39px;top:-7px;left:11px;border-radius:50%;background:#10243e}
+.star{position:fixed;color:#c7d8ef;z-index:1;pointer-events:none;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.8;transform:scale(1.15)}}
+.petal{position:fixed;top:-35px;z-index:1;pointer-events:none;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+
+.page{display:none;min-height:100svh;width:100%;padding:38px 15px 45px;align-items:center;justify-content:center;flex-direction:column;position:relative}
+.page.active{display:flex;animation:pageEnter .85s ease both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+
+.card{
+ width:100%;max-width:570px;position:relative;padding:39px 25px;text-align:center;overflow:hidden;
+ border:1px solid #9fb8d344;border-radius:19px;
+ background:radial-gradient(ellipse at top,#29466366,transparent 55%),linear-gradient(145deg,#142b45ed,#0d2037f2 65%,#14243bed);
+ box-shadow:0 25px 65px #0006,inset 0 0 35px #9db9d00b;
+ backdrop-filter:blur(12px);
+}
+.card:before{content:"";position:absolute;inset:10px;border:1px solid #c2d2e51c;border-radius:12px;pointer-events:none}
+.card:after{content:"";position:absolute;inset:16px;border:1px solid #c5b58b18;border-radius:9px;pointer-events:none}
+.inner{position:relative;z-index:2}
+.corners{position:absolute;z-index:3;color:#c5b58e;font-size:23px;pointer-events:none}
+.c1{top:12px;left:14px}.c2{top:12px;right:14px}.c3{bottom:12px;left:14px}.c4{bottom:12px;right:14px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#b6c6d9;margin-bottom:20px}
+h1{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(29px,7.5vw,43px);line-height:1.3;color:#e0e8f2}
+h2{font-family:'Playfair Display',serif;font-weight:400;font-size:24px;color:#d0dceb;line-height:1.5}
+.subtitle{font-size:19px;line-height:1.65;max-width:420px;margin:19px auto;color:#c1cfde}
+.script{font-family:'Great Vibes',cursive;font-size:37px;color:#c5b6dc}
+.ornament{color:#b9b3d3;letter-spacing:8px;font-size:19px;margin:21px 0}
+.divider{width:135px;height:1px;margin:25px auto;background:linear-gradient(90deg,transparent,#8eaac7,#c5b58e,transparent)}
+.flower{font-size:39px;margin:17px 0;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+button{border:1px solid #c8d5e755;padding:14px 25px;border-radius:40px;font-size:17px;color:#f1f4f8;background:linear-gradient(120deg,#385879,#526c8b);box-shadow:0 8px 24px #0004;transition:transform .25s,box-shadow .25s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 28px #0006}
+button:active{transform:scale(.97)}
+.gold-btn{background:linear-gradient(120deg,#8e7958,#b49a70);color:#fff9ee}
+.soft-btn{background:linear-gradient(120deg,#665f91,#536d94)}
+button:focus-visible{outline:2px solid #d5c69f;outline-offset:4px}
+
+/* NORMAL RECTANGULAR VIDEO */
+.video-frame{
+ width:100%;max-width:440px;margin:23px auto;
+ border:1px solid #a9bfd766;border-radius:15px;padding:7px;
+ background:linear-gradient(135deg,#dce6f1,#829dbd,#a69cc9,#c7b58e);
+ box-shadow:0 14px 35px #0005;
+}
+.video-frame video{
+ width:100%;height:auto;max-height:390px;aspect-ratio:16/9;
+ object-fit:contain;display:block;border-radius:10px;background:#071426;
+}
+.sound-btn{color:#d0dceb;background:#263f5b;border:1px solid #a5bdd533;box-shadow:none;font-size:14px;padding:10px 19px;margin-bottom:12px}
+
+/* CAT GALLERY */
+.cat-gallery{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+ max-width:440px;margin:25px auto 12px;
+}
+.cat-photo{
+ width:100%;aspect-ratio:1;object-fit:cover;border-radius:13px;
+ border:2px solid #9fb7d766;box-shadow:0 7px 17px #0005;
+ transition:transform .3s;
+}
+.cat-photo:hover{transform:scale(1.035)}
+.cat-caption{font-size:15px;color:#b9c9dc;margin:10px auto 5px}
+
+/* GIFTS */
+.gift-area{display:flex;justify-content:center;align-items:flex-end;gap:13px;margin:43px auto 25px}
+.gift{position:relative;animation:giftFloat 3.5s ease-in-out infinite;filter:drop-shadow(0 12px 12px #0006)}
+.gift:nth-child(2){animation-delay:.5s}.gift:nth-child(3){animation-delay:1s}
+@keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.gift-body{position:relative;border-radius:4px 4px 8px 8px}
+.gift-body:before{content:"";position:absolute;top:0;bottom:0;left:42%;width:17%;background:#d8c9a8}
+.gift-body:after{content:"";position:absolute;left:0;right:0;top:42%;height:17%;background:#d8c9a8}
+.gift-lid{position:absolute;left:-8px;right:-8px;top:-17px;height:25px;border-radius:5px;z-index:3}
+.gift-bow{position:absolute;top:-44px;left:50%;transform:translateX(-50%);z-index:5;width:60px;height:35px}
+.gift-bow:before,.gift-bow:after{content:"";position:absolute;width:28px;height:23px;border:7px solid #d9c9a8;border-radius:50% 50% 5px 50%}
+.gift-bow:before{left:0;transform:rotate(25deg)}.gift-bow:after{right:0;transform:rotate(65deg) scaleX(-1)}
+.g1 .gift-body{width:88px;height:93px;background:linear-gradient(130deg,#6f8cae,#385879)}.g1 .gift-lid{background:#8fa9c6}
+.g2 .gift-body{width:112px;height:116px;background:linear-gradient(130deg,#77739e,#464c7a)}.g2 .gift-lid{background:#9a91ba}
+.g3 .gift-body{width:82px;height:86px;background:linear-gradient(130deg,#a38b68,#725c43)}.g3 .gift-lid{background:#c0a77d}
+.gift-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:20px;z-index:4}
+.gift.opening{animation:giftOpen .8s forwards}
+@keyframes giftOpen{0%{transform:scale(1)}40%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(0) rotate(30deg);opacity:0}}
+.burst{position:absolute;z-index:10;font-size:22px;pointer-events:none;animation:burst 1.7s forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.2);opacity:0}20%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(120deg) scale(1.4);opacity:0}}
+.hidden{display:none!important}
+
+/* ANCIENT GIANT MEDIEVAL CASTLE GATE */
+.gate-scene{
+ position:relative;
+ width:min(82vw,310px);
+ height:300px;
+ margin:28px auto;
+ perspective:1100px;
+ filter:drop-shadow(0 18px 22px #0009);
+}
+.gate-arch{
+ position:absolute;
+ inset:0;
+ border:9px solid #766b58;
+ border-bottom:0;
+ border-radius:165px 165px 0 0;
+ background:
+  radial-gradient(ellipse at 50% 12%,#91a7bd22,transparent 55%),
+  repeating-linear-gradient(0deg,#26374a 0 24px,#34465a 25px 27px);
+ box-shadow:
+  inset 0 0 0 4px #b09a72,
+  inset 0 0 35px #000b,
+  0 0 25px #91b4dc33;
+ overflow:hidden;
+}
+.gate-arch:before{
+ content:"";
+ position:absolute;
+ top:15px;
+ left:0;
+ right:0;
+ height:35px;
+ background:
+  radial-gradient(circle,#c4ad7d 0 3px,transparent 4px) 50% 50%/35px 35px;
+ opacity:.8;
+}
+.gate-arch:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ border:3px solid #a18b66;
+ border-bottom:0;
+ border-radius:155px 155px 0 0;
+ pointer-events:none;
+}
+.gate-doors{
+ position:absolute;
+ inset:53px 17px 0;
+ display:flex;
+ perspective:1000px;
+ overflow:visible;
+}
+.door{
+ flex:1;
+ position:relative;
+ overflow:hidden;
+ border:4px solid #776448;
+ background:
+  repeating-linear-gradient(
+   90deg,
+   #241b16 0 5px,
+   #503a29 6px 14px,
+   #34271d 15px 19px,
+   #63472e 20px 28px
+  );
+ box-shadow:
+  inset 0 0 25px #000b,
+  inset 0 0 8px #c2a27555,
+  0 0 12px #0008;
+ transition:transform 2.5s cubic-bezier(.22,.72,.18,1);
+}
+.door:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+  repeating-linear-gradient(
+   0deg,
+   transparent 0 30px,
+   #160f0b55 31px 33px
+  ),
+  linear-gradient(90deg,#0007,transparent 25%,#ffffff0b 50%,transparent 75%,#0007);
+}
+.door:after{
+ content:"";
+ position:absolute;
+ left:8px;
+ right:8px;
+ top:25%;
+ height:12px;
+ background:linear-gradient(180deg,#b6a17b,#5f5039 45%,#211b16);
+ border:1px solid #c1ad83;
+ box-shadow:
+  0 0 5px #000,
+  0 0 0 2px #392b20;
+}
+.door.left{
+ border-radius:105px 0 0 0;
+ transform-origin:left center;
+}
+.door.right{
+ border-radius:0 105px 0 0;
+ transform-origin:right center;
+}
+.gate-scene.open .door.left{
+ transform:rotateY(-105deg);
+}
+.gate-scene.open .door.right{
+ transform:rotateY(105deg);
+}
+.gate-knob{
+ position:absolute;
+ top:60%;
+ left:50%;
+ width:17px;
+ height:17px;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#f0dca8,#92784b 55%,#382a19);
+ border:2px solid #c5aa77;
+ box-shadow:0 0 12px #d4bd8a88;
+ z-index:3;
+}
+.gate-label{
+ position:absolute;
+ bottom:13px;
+ left:0;
+ right:0;
+ z-index:4;
+ color:#d3c09a;
+ letter-spacing:3px;
+ font-size:11px;
+ text-align:center;
+ text-shadow:0 2px 5px #000;
+}
+.gate-hint{
+ color:#aebfd2;
+ font-size:15px;
+ margin-top:8px;
+}
+
+.gate-list{display:grid;grid-template-columns:1fr;gap:15px;margin:25px auto;max-width:410px}
+.letter-gate{display:flex;align-items:center;gap:15px;width:100%;padding:13px;border:1px solid #a9bfd433;border-radius:14px;text-align:left;background:linear-gradient(110deg,#1c3855,#142a43);box-shadow:0 8px 20px #0003}
+.letter-icon{flex:0 0 68px;height:78px;border:2px solid #b8a987;border-radius:45px 45px 8px 8px;display:flex;align-items:center;justify-content:center;font-size:27px;background:linear-gradient(150deg,#345675,#172c47);box-shadow:inset 0 0 15px #0005}
+.letter-copy{flex:1}
+.letter-copy strong{display:block;color:#e0e8f1;font-family:'Playfair Display',serif;font-weight:400;font-size:17px}
+.letter-copy small{display:block;margin-top:6px;color:#aebfd1;font-size:14px}
+.letter-arrow{color:#c9b990;font-size:24px}
+
+/* POEMS */
+.poem-card{padding:39px 23px}
+.poem-title{font-family:'Playfair Display',serif;font-size:clamp(27px,6.8vw,37px);font-weight:400;line-height:1.4;color:#e0e7f0;margin:18px 0}
+.poem{white-space:pre-line;font-size:19px;line-height:1.85;color:#d2dce8;margin-top:23px;text-align:center}
+.signature{margin-top:29px;font-family:'Great Vibes',cursive;font-size:30px;color:#c6b8df}
+.chapter{font-size:10px;letter-spacing:3px;color:#a9bbd0;margin-top:28px}
+.poem-flowers{font-size:26px;letter-spacing:6px;margin:23px 0}
+.lily-theme{background:radial-gradient(ellipse at top,#3d4770 0%,transparent 55%),linear-gradient(145deg,#142b49,#172d4a,#1c2949)}
+.moon-theme{background:radial-gradient(ellipse at top,#526a8b55,transparent 48%),linear-gradient(145deg,#101e35,#172b47,#1a2540)}
+.promise-theme{background:radial-gradient(ellipse at top,#786d8b44,transparent 55%),linear-gradient(145deg,#182c43,#1a2d47,#263047)}
+.final-note{padding:20px 15px;border:1px solid #b6c5d433;background:linear-gradient(135deg,#243b56,#1a2d47);border-radius:12px;font-size:19px;line-height:1.8;color:#d1dce8;margin-top:25px}
+.ending{font-family:'Great Vibes',cursive;font-size:34px;color:#c5b8df;line-height:1.5;margin-top:27px}
+.last-surprise{margin-top:25px;padding:25px 16px;border:1px solid #b8c7d433;background:linear-gradient(135deg,#233b58,#172b45);border-radius:12px;animation:pageEnter .8s}
+.nav-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:23px}
+.nav-row button{font-size:15px;padding:12px 19px}
+.swipe-hint{font-size:13px;color:#aebed0;margin-top:17px;letter-spacing:1px}
+.footer{font-size:10px;letter-spacing:2.5px;color:#9eafc3;margin-top:24px;text-align:center}
+
+/* CINEMATIC TRANSITION */
+#gateTransition{position:fixed;inset:0;z-index:200;display:none;overflow:hidden;background:#071426;align-items:center;justify-content:center}
+#gateTransition.show{display:flex}
+.transition-glow{position:absolute;width:180px;height:180px;border-radius:50%;background:#91b4dc;filter:blur(75px);opacity:0;transition:opacity 1.4s ease-in-out}
+#gateTransition.opening .transition-glow{opacity:.45}
+
+.transition-door{
+ position:absolute;
+ top:0;
+ bottom:0;
+ width:51%;
+ overflow:hidden;
+ background:
+  repeating-linear-gradient(
+   90deg,
+   #211911 0 7px,
+   #513b29 8px 22px,
+   #302319 23px 29px
+  );
+ border:7px solid #786448;
+ box-shadow:inset 0 0 35px #000b;
+ transition:transform 2.5s cubic-bezier(.22,.72,.18,1);
+}
+.transition-door:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+  repeating-linear-gradient(
+   0deg,
+   transparent 0 65px,
+   #c3a77a22 66px 70px
+  ),
+  linear-gradient(90deg,#0008,transparent 45%,#0006);
+}
+.transition-door:after{
+ content:"";
+ position:absolute;
+ left:0;
+ right:0;
+ top:32%;
+ height:18px;
+ background:linear-gradient(180deg,#c4ac80,#695439,#302319);
+ border-top:2px solid #d0b98e;
+ border-bottom:2px solid #1b130d;
+ box-shadow:0 0 12px #000;
+}
+.transition-door.left{
+ left:0;
+ border-radius:0 150px 0 0;
+ transform-origin:left;
+}
+.transition-door.right{
+ right:0;
+ border-radius:150px 0 0 0;
+ transform-origin:right;
+}
+#gateTransition.opening .transition-door.left{
+ transform:perspective(1000px) rotateY(-105deg);
+}
+#gateTransition.opening .transition-door.right{
+ transform:perspective(1000px) rotateY(105deg);
+}
+.transition-title{position:relative;z-index:2;text-align:center;color:#dce6f1;font-family:'Great Vibes',cursive;font-size:39px;opacity:0;transition:opacity .9s .7s ease}
+#gateTransition.opening .transition-title{opacity:1}
+
+@media(max-width:390px){
+ .card{padding:34px 17px}.poem{font-size:18px;line-height:1.8}
+ .g1 .gift-body{width:72px;height:78px}.g2 .gift-body{width:94px;height:100px}.g3 .gift-body{width:68px;height:74px}
+ .letter-icon{flex-basis:58px;height:70px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<div class="sky-glow one"></div>
+<div class="sky-glow two"></div>
+<div class="moon"></div>
+
+<div class="progress-track"><div class="progress" id="progress"></div></div>
+
+<div id="gateTransition">
+ <div class="transition-glow"></div>
+ <div class="transition-door left"></div>
+ <div class="transition-door right"></div>
+ <div class="transition-title">A little secret awaits...</div>
+</div>
+
+<!-- CASTLE GATE SOUND EFFECTS -->
+<audio id="chainGateSound"
+ src="https://sfxmint.com/dl/drawbridge-01.mp3"
+ preload="auto"></audio>
+
+<audio id="woodGateSound"
+ src="https://sfxmint.com/dl/door-creak-64.mp3"
+ preload="auto"></audio>
+
+<div id="app">
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+<div class="card">
+ <div class="corners c1">✧</div><div class="corners c2">✧</div>
+ <div class="corners c3">✧</div><div class="corners c4">✧</div>
+ <div class="inner">
+  <div class="eyebrow">A midnight invitation · Just for you</div>
+  <div class="flower">🌙 🦋 🌷</div>
+  <div class="script">For my dearest princess</div>
+  <h1>A Little World of Secrets</h1>
+
+  <p class="subtitle">
+   My sweetest Ashi, somewhere beneath this midnight sky,
+   a little fairytale has been waiting for you.
+   There are tiny surprises, three hidden letters,
+   and a certain silly boy behind it all.
+  </p>
+
+  <div class="ornament">✧ ♡ ✧</div>
+  <h2>But first... someone wishes to meet you.</h2>
+
+  <div class="video-frame">
+   <video id="catVideo" src="1246.mp4"
+    autoplay muted loop playsinline controls preload="auto">
+   </video>
+  </div>
+
+  <p class="subtitle" style="font-size:17px">
+   A tiny visitor travelled all this way just to see you. 🐱
+  </p>
+  <button class="sound-btn" onclick="toggleSound()">🔊 Turn sound on</button>
+
+  <div class="divider"></div>
+  <div class="script">And look who else came to visit...</div>
+  <h2>A little kitty gathering 🐾</h2>
+
+  <div class="cat-gallery">
+   <img class="cat-photo" src="1000042721.jpg" alt="A little kitty" loading="lazy">
+   <img class="cat-photo" src="1000042720.jpg" alt="A sweet kitty" loading="lazy">
+   <img class="cat-photo" src="1000042701.jpg" alt="A funny kitty" loading="lazy">
+  </div>
+  <p class="cat-caption">Three tiny faces, all here to make you smile. 🤭</p>
+
+  <div class="divider"></div>
+  <div class="script">And now, my princess...</div>
+  <h2>Something is waiting to be opened.</h2>
+
+  <div class="gift-area" id="giftArea">
+   <div class="gift g1"><div class="gift-bow"></div><div class="gift-lid"></div><div class="gift-body"><div class="gift-label">♡</div></div></div>
+   <div class="gift g2"><div class="gift-bow"></div><div class="gift-lid"></div><div class="gift-body"><div class="gift-label">A</div></div></div>
+   <div class="gift g3"><div class="gift-bow"></div><div class="gift-lid"></div><div class="gift-body"><div class="gift-label">✿</div></div></div>
+  </div>
+
+  <p class="subtitle">
+   Three gifts, three secrets, and one princess
+   who deserves a little magic.
+  </p>
+
+  <button class="gold-btn" id="openButton" onclick="openGifts()">
+   Shall we unwrap them, princess? 🙈
+  </button>
+
+  <div id="giftMessage" class="hidden">
+   <div class="divider"></div>
+   <div class="script">The magic has begun...</div>
+   <p class="subtitle">Your first secret is hidden behind a midnight gate. Shall we find it?</p>
+   <button onclick="goTo(2)">Find the secret gates 💙</button>
+  </div>
+ </div>
+</div>
+<div class="footer">A LITTLE MIDNIGHT MAGIC · FROM YOUR UV</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+<div class="card">
+ <div class="corners c1">✧</div><div class="corners c2">✧</div>
+ <div class="corners c3">✧</div><div class="corners c4">✧</div>
+ <div class="inner">
+  <div class="eyebrow">The enchanted royal garden</div>
+  <div class="flower">🦋 🌙 🪻</div>
+  <div class="script">Welcome, little princess</div>
+  <h1>The Three Secret Gates</h1>
+
+  <p class="subtitle">
+   Somewhere beyond these gates are three letters.
+   Each one holds a little piece of my heart.
+   Choose a gate, and let its secret find you.
+  </p>
+
+  <div class="gate-scene" id="mainGate">
+   <div class="gate-arch"></div>
+   <div class="gate-doors">
+    <div class="door left"></div><div class="door right"></div>
+    <div class="gate-knob"></div>
+   </div>
+   <div class="gate-label">THE ROYAL ENTRANCE</div>
+  </div>
+  <div class="gate-hint">The gates open only for you. 💙</div>
+
+  <div class="divider"></div>
+  <h2>Which little secret shall we discover?</h2>
+
+  <div class="gate-list">
+   <button class="letter-gate" onclick="goTo(3)">
+    <span class="letter-icon">🪻</span>
+    <span class="letter-copy"><strong>The Purple Garden</strong><small>A letter for my little lily</small></span>
+    <span class="letter-arrow">›</span>
+   </button>
+   <button class="letter-gate" onclick="goTo(4)">
+    <span class="letter-icon">🌙</span>
+    <span class="letter-copy"><strong>The Moonlit Kingdom</strong><small>A dream beneath the midnight sky</small></span>
+    <span class="letter-arrow">›</span>
+   </button>
+   <button class="letter-gate" onclick="goTo(5)">
+    <span class="letter-icon">💌</span>
+    <span class="letter-copy"><strong>The Eternal Promise</strong><small>A little promise for tomorrow</small></span>
+    <span class="letter-arrow">›</span>
+   </button>
+  </div>
+
+  <div class="ornament">✧ ♡ ✧</div>
+  <p class="subtitle" style="font-size:16px">Take your time, princess. Every letter was written for you.</p>
+ </div>
+</div>
+<div class="footer">THREE GATES · THREE LITTLE SECRETS</div>
+</section>
+
+<!-- PAGE 3: POEM 1 -->
+<section class="page" id="page3">
+<div class="card poem-card lily-theme">
+ <div class="corners c1">✧</div><div class="corners c2">✧</div>
+ <div class="corners c3">✧</div><div class="corners c4">✧</div>
+ <div class="inner">
+  <div class="eyebrow">The first royal treasure</div>
+  <div class="flower">🪻 💜 🪻</div>
+  <div class="script">A garden chosen for you</div>
+  <h1 class="poem-title">My Little Purple Lily</h1>
+  <div class="ornament">✧ · ♡ · ✧</div>
+
+  <div class="poem">Among a thousand flowers, one caught my eye,
+A little purple lily beneath the sky.
+With petals so gentle and a soul so rare,
+No garden could match the beauty you wear.
+
+If flowers could speak, they'd tell you one thing,
+You're the sweetest thought that every morning brings.
+And if my heart could choose where to stay,
+It would choose your garden, every single day.
+
+For you're not just a flower I admire from afar,
+You're my favourite little wonder, my beautiful star.</div>
+
+  <div class="signature">— Your uv 💜</div>
+  <div class="poem-flowers">🪻 🌷 🦋 🌷 🪻</div>
+  <div class="chapter">CHAPTER I · THE PURPLE GARDEN</div>
+  <div class="nav-row">
+   <button class="soft-btn" onclick="goTo(2)">← Return to the gates</button>
+   <button onclick="goTo(4)">Next secret 🌙</button>
+  </div>
+  <div class="swipe-hint">You can also swipe left to continue ✨</div>
+ </div>
+</div>
+</section>
+
+<!-- PAGE 4: POEM 2 -->
+<section class="page" id="page4">
+<div class="card poem-card moon-theme">
+ <div class="corners c1">✧</div><div class="corners c2">✧</div>
+ <div class="corners c3">✧</div><div class="corners c4">✧</div>
+ <div class="inner">
+  <div class="eyebrow">The second royal treasure</div>
+  <div class="flower">🌙 🥀 ✨</div>
+  <div class="script">Beneath a thousand stars</div>
+  <h1 class="poem-title">A Dream I Never Wish to Wake From</h1>
+  <div class="ornament">✧ · ☾ · ✧</div>
+
+  <div class="poem">When midnight falls and the world turns black,
+I'd follow the moon just to find my way back.
+Through endless forests and shadows unknown,
+I'd still choose your hand over a kingdom of gold.
+
+You're the dream that darkness cannot steal,
+A beautiful mystery my heart can feel.
+And if forever had a face to show,
+It would be yours beneath the moonlight's glow.
+
+Let the whole world sleep, let the centuries pass,
+I'd still choose you in every lifetime that lasts.
+
+And remember, princess, even the darkest night
+Could never make your little purple lily less bright.</div>
+
+  <div class="signature">— Your uv, the knight of your fairytale 🥀</div>
+  <div class="poem-flowers">🌙 ✨ 🥀 ✨ 🌙</div>
+  <div class="chapter">CHAPTER II · THE MOONLIT DREAM</div>
+  <div class="nav-row">
+   <button class="soft-btn" onclick="goTo(3)">← Previous letter</button>
+   <button onclick="goTo(2)">All gates</button>
+   <button onclick="goTo(5)">Final secret 💗</button>
+  </div>
+  <div class="swipe-hint">Swipe left for the final letter ✨</div>
+ </div>
+</div>
+</section>
+
+<!-- PAGE 5: POEM 3 -->
+<section class="page" id="page5">
+<div class="card poem-card promise-theme">
+ <div class="corners c1">✧</div><div class="corners c2">✧</div>
+ <div class="corners c3">✧</div><div class="corners c4">✧</div>
+ <div class="inner">
+  <div class="eyebrow">The final royal treasure</div>
+  <div class="flower">🌹 💗 🌹</div>
+  <div class="script">A promise written for eternity</div>
+  <h1 class="poem-title">A Promise Beyond Forever 💜</h1>
+  <div class="ornament">✧ · ♡ · ✧</div>
+
+  <div class="poem">My little lily, I don't know what every tomorrow holds,
+But I know whose hand I wish to hold through it all.
+I want to wake up beside you in future and give you a charming smile 
+And be the first to whisper, "Good morning, beautiful."
+
+I want to learn the little things about you —How you like your hugs, what makes you blush,
+The way your eyes sparkle when you're happy,
+And the little pout you make when I'm teasing you too much.
+
+I promise to never let you feel that you have to be perfect 
+I'll cherish your quiet days just as much as your brightest ones.
+I'll hold you close when words aren't enough,
+And remind you, with a thousand little gestures, that you're my favourite person.
+
+And when we're older, with silver in our hair,
+I hope I'll still be annoying you when you're not aware.
+You'll still be my princess, my favourite view,
+And I'll still be that silly boy hopelessly in .... with you.
+
+So here's my forever promise, Ashi:
+If life gives me a thousand mornings, I want to spend them waking up beside you and want to continue life with you 
+If it gives me a thousand nights, I want to end them wrapped in your arms.
+And if I get to choose a thousand times,
+I'll find my way back to you, a thousand and one.
+
+Not because forever sounds beautiful,
+But because even forever feels too short
+When I'm imagining a life with you. 💜</div>
+
+  <div class="signature">— Your uv, always choosing his Ashi. 🌷</div>
+
+  <div class="final-note">
+   You're officially not allowed to return this silly boy.
+   <br>No refunds, no exchanges, only unlimited hugs 🤭
+  </div>
+
+  <div class="divider"></div>
+  <div class="ending">
+   If I could write a thousand more letters...
+   <br>I'd still find a thousand reasons to choose you.
+  </div>
+
+  <div class="poem-flowers">🌹 🦋 🌷 💜 🌷 🦋 🌹</div>
+  <div class="chapter">THE END · BUT NOT OUR STORY</div>
+
+  <button class="gold-btn" onclick="showLast()">One final royal surprise? 🙈</button>
+
+  <div id="lastSurprise" class="last-surprise hidden">
+   <div class="flower">👑 🌹 👑</div>
+   <div class="script">For my little princess</div>
+   <h2>My Ashi...</h2>
+   <p class="subtitle">
+    If I could build a garden out of every beautiful
+    thought I've ever had about you,
+    it would never stop blooming.
+   </p>
+
+   <div class="cat-gallery" style="max-width:300px">
+    <img class="cat-photo" src="1000042721.jpg" alt="A little kitty" loading="lazy">
+    <img class="cat-photo" src="1000042720.jpg" alt="Sleepy kitty" loading="lazy">
+    <img class="cat-photo" src="1000042701.jpg" alt="Cute kitty" loading="lazy">
+   </div>
+   <p class="cat-caption">Even the kitties came to wish you a lovely day. 🐾</p>
+
+   <div class="divider"></div>
+   <div class="ending">
+    May your days be gentle,
+    your smile never fade,
+    and may you always know
+    how precious you are.
+   </div>
+   <div class="ornament">♡ ✧ ♡</div>
+   <h2>Always your uv. 💜</h2>
+  </div>
+
+  <div class="divider"></div>
+  <div class="script">And whenever you miss this little world...</div>
+  <p class="subtitle">Our gates will always be here, waiting for you.</p>
+  <button class="gold-btn" onclick="resetCard()">↻ Read our fairytale again 💙</button>
+  <div class="nav-row">
+   <button class="soft-btn" onclick="goTo(2)">Visit the gates again</button>
+  </div>
+ </div>
+</div>
+<div class="footer">A THOUSAND THOUGHTS · ONE ASHI</div>
+</section>
+
+</div>
+
+<script>
+/* FLOATING DECORATIONS */
+const petals=["🌸","🌷","🪻","💜","🦋","✧"];
+for(let i=0;i<17;i++){
+ const p=document.createElement("div");
+ p.className="petal";
+ p.textContent=petals[Math.floor(Math.random()*petals.length)];
+ p.style.left=Math.random()*100+"%";
+ p.style.animationDuration=(14+Math.random()*13)+"s";
+ p.style.animationDelay=(-Math.random()*20)+"s";
+ p.style.fontSize=(11+Math.random()*13)+"px";
+ document.body.appendChild(p);
+}
+for(let i=0;i<23;i++){
+ const s=document.createElement("div");
+ s.className="star";s.textContent="✦";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.fontSize=(7+Math.random()*10)+"px";
+ s.style.animationDelay=Math.random()*5+"s";
+ document.body.appendChild(s);
+}
+
+/* VIDEO */
+const catVideo=document.getElementById("catVideo");
+catVideo.muted=true;
+catVideo.loop=true;
+catVideo.play().catch(()=>{});
+function toggleSound(){
+ catVideo.muted=!catVideo.muted;
+ const button=document.querySelector(".sound-btn");
+ button.textContent=catVideo.muted?"🔊 Turn sound on":"🔇 Turn sound off";
+ if(!catVideo.muted)catVideo.play().catch(()=>{});
+}
+
+/* REAL MEDIEVAL CASTLE GATE AUDIO */
+const chainGateSound=document.getElementById("chainGateSound");
+const woodGateSound=document.getElementById("woodGateSound");
+
+function playGateSound(){
+ try{
+  chainGateSound.pause();
+  woodGateSound.pause();
+
+  chainGateSound.currentTime=0;
+  woodGateSound.currentTime=0;
+
+  chainGateSound.volume=0.75;
+  woodGateSound.volume=0.95;
+
+  // Play the chain mechanism and giant wooden gate sounds.
+  // Both are triggered by the user's navigation tap.
+  chainGateSound.play().catch(error=>{
+   console.log("Chain gate sound unavailable:",error);
+  });
+
+  woodGateSound.play().catch(error=>{
+   console.log("Wooden gate sound unavailable:",error);
+  });
+
+ }catch(error){
+  console.log("Castle gate audio unavailable:",error);
+ }
+}
+
+/* GIFT OPENING */
+let giftsOpened=false;
+function openGifts(){
+ if(giftsOpened)return;
+ giftsOpened=true;
+ document.getElementById("openButton").style.display="none";
+ const gifts=document.querySelectorAll(".gift");
+
+ for(let i=0;i<35;i++){
+  const b=document.createElement("span");
+  b.className="burst";
+  b.textContent=petals[Math.floor(Math.random()*petals.length)];
+  b.style.left="50%";b.style.top="50%";
+  b.style.setProperty("--x",(Math.random()*300-150)+"px");
+  b.style.setProperty("--y",(Math.random()*250-125)+"px");
+  document.getElementById("giftArea").appendChild(b);
+ }
+ gifts.forEach((g,i)=>setTimeout(()=>g.classList.add("opening"),i*180));
+
+ setTimeout(()=>{
+  document.getElementById("giftMessage").classList.remove("hidden");
+  document.getElementById("giftMessage").scrollIntoView({behavior:"smooth",block:"center"});
+ },1300);
+}
+
+/* PAGE NAVIGATION + CASTLE GATE SOUND */
+let currentPage=1;
+let navigating=false;
+
+function goTo(number){
+ if(navigating||number===currentPage||number<1||number>5)return;
+ navigating=true;
+
+ const transition=document.getElementById("gateTransition");
+ transition.classList.add("show");
+ transition.classList.remove("opening");
+
+ // Begin the castle gate sounds.
+ playGateSound();
+
+ // Pause briefly before the heavy gates begin to swing open.
+ setTimeout(()=>{
+  transition.classList.add("opening");
+ },350);
+
+ // Change the page while the gates are slowly opening.
+ setTimeout(()=>{
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+number).classList.add("active");
+  currentPage=number;
+
+  const progress={1:20,2:35,3:55,4:75,5:100};
+  document.getElementById("progress").style.width=progress[number]+"%";
+  window.scrollTo({top:0,behavior:"instant"});
+ },1500);
+
+ // Keep the transition visible until the gates finish opening.
+ setTimeout(()=>{
+  transition.classList.remove("show","opening");
+  navigating=false;
+ },2900);
+}
+
+/* FINAL SURPRISE */
+function showLast(){
+ const box=document.getElementById("lastSurprise");
+ box.classList.remove("hidden");
+ box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* REPLAY THE WHOLE CARD */
+function resetCard(){
+ giftsOpened=false;
+
+ document.querySelectorAll(".gift").forEach(g=>{
+  g.classList.remove("opening");
+ });
+
+ document.querySelectorAll(".burst").forEach(b=>b.remove());
+
+ document.getElementById("giftMessage").classList.add("hidden");
+ document.getElementById("openButton").style.display="inline-block";
+ document.getElementById("lastSurprise").classList.add("hidden");
+
+ currentPage=5;
+ goTo(1);
+
+ if(catVideo){
+  catVideo.currentTime=0;
+  catVideo.play().catch(()=>{});
+ }
+}
+
+/* SWIPE BETWEEN LETTERS */
+let touchStartX=0,touchStartY=0;
+const app=document.getElementById("app");
+
+app.addEventListener("touchstart",function(e){
+ touchStartX=e.changedTouches[0].screenX;
+ touchStartY=e.changedTouches[0].screenY;
+},{passive:true});
+
+app.addEventListener("touchend",function(e){
+ const dx=e.changedTouches[0].screenX-touchStartX;
+ const dy=e.changedTouches[0].screenY-touchStartY;
+ if(Math.abs(dx)<75||Math.abs(dx)<Math.abs(dy)*1.25)return;
+
+ if(currentPage===3){
+  if(dx<0)goTo(4);
+  else goTo(2);
+ }else if(currentPage===4){
+  if(dx<0)goTo(5);
+  else goTo(3);
+ }else if(currentPage===5&&dx>0){
+  goTo(4);
+ }
+},{passive:true});
+</script>
+</body>
+</html>
